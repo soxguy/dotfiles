@@ -1,2 +1,9 @@
 @RTK.md
 @karpathy-coding-guidelines.md
+{{- if eq .chezmoi.os "darwin" }}
+
+## Shell (macOS)
+
+- `sed` is BSD: use `sed -i ''`, or the Edit tool.
+- For Python packages, use `uv run --with <pkg>`, not system `python3`.
+{{- end }}
