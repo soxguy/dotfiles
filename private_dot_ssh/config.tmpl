@@ -7,7 +7,17 @@ Host github.com-work
     HostName github.com
     IdentityFile ~/.ssh/github-work.pub
     IdentitiesOnly yes
+{{- if not (or .isWorkMachine .isDevBox) }}
 
 Host dev.home.wheatweb.com
     IdentityFile ~/.ssh/vsphere_ed25519
     IdentitiesOnly yes
+{{- end }}
+{{- if .isWorkMachine }}
+{{- $work := bitwardenFields "item" "chezmoi-env-work" }}
+
+Host {{ $work.BITBUCKET_HOST.value }}
+    User git
+    IdentityFile ~/.ssh/bitbucket-work.pub
+    IdentitiesOnly yes
+{{- end }}

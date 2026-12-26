@@ -8,6 +8,9 @@ bootstrap.sh
 {{- if not .isWorkMachine }}
 # Skip work AWS config on personal machines
 .aws/config-work
+
+# Skip work Bitbucket key on personal machines
+.ssh/bitbucket-work.pub
 {{- end }}
 
 {{- if or .isWorkMachine .isDevBox }}

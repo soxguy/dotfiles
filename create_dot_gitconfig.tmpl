@@ -22,3 +22,9 @@
     br = branch
     ci = commit
     lg = log --oneline --graph --decorate
+{{- if .isWorkMachine }}
+{{- $work := bitwardenFields "item" "chezmoi-env-work" }}
+
+[url "ssh://git@{{ $work.BITBUCKET_HOST.value }}/"]
+    insteadOf = https://{{ $work.BITBUCKET_HOST.value }}/scm/
+{{- end }}
