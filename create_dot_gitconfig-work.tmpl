@@ -1,0 +1,8 @@
+[user]
+    name = Adam Wheat
+{{- if .isWorkMachine }}
+    email = {{ (bitwardenFields "item" "chezmoi-env-work").GIT_WORK_EMAIL.value }}
+{{- end }}
+
+[url "git@github.com-work:"]
+    insteadOf = https://github.com/
